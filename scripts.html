@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensitive Data Tracker</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="matrix-bg"></div>
+
+  <!-- Navigation Header -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="nav-logo">🔓</span>
+        <span class="nav-title">JuicyData</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/why" class="nav-link">Why</a></li>
+        <li><a href="/scripts" class="nav-link">Automated Scripts</a></li>
+        <li><a href="/credits" class="nav-link">Credits</a></li>
+        <li><a href="/contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero-header">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">root@juicydata:~</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="prompt">$</span>
+            <span class="command">cat /etc/sensitive_data.db</span>
+          </div>
+          <div class="terminal-output">
+            <h1 class="glitch" data-text="Sensitive Data Tracker">Sensitive Data Tracker</h1>
+            <p class="subtitle">A list of files and folders containing sensitive information.</p>
+          </div>
+        </div>
+      </div>
+
+      
+    </header>
+
+    <main>
+      <div class="static-page">
+    <div class="page-header">
+        <h1 class="page-title">⚡ Automated Scripts</h1>
+        <p class="page-subtitle">Quick enumeration tools for sensitive data discovery</p>
+    </div>
+
+    <div class="content-section">
+        <h2>🔧 Coming Soon</h2>
+        <p>We're developing automated scripts to help security professionals quickly enumerate sensitive data locations
+            across different operating systems.</p>
+
+        <div class="highlight-box">
+            <p><strong>Planned Features:</strong></p>
+            <ul>
+                <li>Cross-platform enumeration scripts (PowerShell, Bash, Python)</li>
+                <li>Automated discovery of credentials and sensitive files</li>
+                <li>Export results in multiple formats (JSON, CSV, HTML)</li>
+                <li>Integration with popular security frameworks</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>📋 Script Categories</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🪟</div>
+                <h3>Windows Scripts</h3>
+                <p>PowerShell scripts for enumerating Windows-specific sensitive locations</p>
+                <span class="status-badge coming-soon">Coming Soon</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🐧</div>
+                <h3>Linux Scripts</h3>
+                <p>Bash scripts for discovering sensitive data on Linux systems</p>
+                <span class="status-badge coming-soon">Coming Soon</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍎</div>
+                <h3>macOS Scripts</h3>
+                <p>Scripts optimized for macOS sensitive data enumeration</p>
+                <span class="status-badge coming-soon">Coming Soon</span>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🐍</div>
+                <h3>Python Tools</h3>
+                <p>Cross-platform Python tools for comprehensive scanning</p>
+                <span class="status-badge coming-soon">Coming Soon</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>📬 Stay Updated</h2>
+        <p>Want to be notified when these scripts are released? <a href="/contact"
+                class="inline-link">Contact us</a> to join our mailing list or follow the project on GitHub.</p>
+    </div>
+</div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p class="footer-warning">⚠️ Educational purposes only • 2025 JuicyDataRepo</p>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    // Update stats dynamically
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = document.querySelectorAll('.entry-row');
+      let critical = 0, high = 0;
+      rows.forEach(row => {
+        const level = row.getAttribute('data-abuse');
+        if (level === 'critical') critical++;
+        if (level === 'high') high++;
+      });
+      document.getElementById('criticalCount').textContent = critical;
+      document.getElementById('highCount').textContent = high;
+      document.getElementById('totalEntries').textContent = rows.length;
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIS Web Configuration - Sensitive Data Tracker</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Sensitive Data Tracker</h1>
+            <p><a href="/" class="back-link">← Back to List</a></p>
+        </header>
+        <main>
+            <div class="entry-detail">
+                <div class="entry-header">
+                    <h2>IIS Web Configuration</h2>
+                    <span class="badge level-high">High</span>
+                </div>
+                <div class="detail-section">
+                    <h3>GUID</h3>
+                    <code class="guid-display">c7d9e4f2-8a5b-4e3c-b1d6-9f8c3e2a7b5d</code>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Description</h3>
+                    <p>IIS and web server configuration files containing database connection strings and credentials</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Type</h3>
+                    <span class="badge file">File</span>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Locations</h3>
+                    <div class="os-tabs">
+                        <button class="os-tab active" data-os="windows">Windows</button>
+                        <button class="os-tab" data-os="linux">Linux</button>
+                        <button class="os-tab" data-os="macos">macOS</button>
+                    </div>
+                    <div class="os-content">
+                        <div class="os-panel active" data-os="windows">
+                            <code>C:\inetpub\wwwroot\web.config</code>
+                        </div>
+                        <div class="os-panel" data-os="linux">
+                            <code>/etc/apache2/sites-available/*.conf</code>
+                        </div>
+                        <div class="os-panel" data-os="macos">
+                            <code>/Library/WebServer/Documents/web.config</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Exploitation Details</h3>
+                    <p>Web.config files often contain plaintext database passwords, API keys, and authentication credentials for web applications.</p>
+                </div>
+
+                
+                <div class="detail-section">
+                    <h3>Abuse Information</h3>
+                    <p>Connection strings in web.config frequently expose SQL Server credentials. Also found in .NET Framework config directories.</p>
+                </div>
+                
+
+                
+                <div class="detail-section">
+                    <h3>Tags</h3>
+                    <div class="tags">
+                        
+                        
+                        <span class="tag">["iis,"</span>
+                        
+                        <span class="tag">"web-config,"</span>
+                        
+                        <span class="tag">"asp-net,"</span>
+                        
+                        <span class="tag">"database,"</span>
+                        
+                        <span class="tag">"credentials"]</span>
+                        
+                    </div>
+                </div>
+                
+
+                
+                <div class="detail-section">
+                    <h3>Threat Actor References</h3>
+                    <ul>
+                        
+                        <li><a href="https://attack.mitre.org/techniques/T1552/001/" target="_blank">https://attack.mitre.org/techniques/T1552/001/</a></li>
+                        
+                        <li><a href="https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/index.html#iis-web-config" target="_blank">https://book.hacktricks.wiki/en/windows-hardening/windows-local-privilege-escalation/index.html#iis-web-config</a></li>
+                        
+                    </ul>
+                </div>
+                
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2025 JuicyDataRepo. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

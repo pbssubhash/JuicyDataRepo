@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environment Variables - Sensitive Data Tracker</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Sensitive Data Tracker</h1>
+            <p><a href="/" class="back-link">← Back to List</a></p>
+        </header>
+        <main>
+            <div class="entry-detail">
+                <div class="entry-header">
+                    <h2>Environment Variables</h2>
+                    <span class="badge level-high">High</span>
+                </div>
+                <div class="detail-section">
+                    <h3>GUID</h3>
+                    <code class="guid-display">f2b9e5c8-3a7d-4f1e-b8c6-7d4a9e1f3b2c</code>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Description</h3>
+                    <p>Environment variables containing API keys, tokens, and secrets</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Type</h3>
+                    <span class="badge memory/registry">Memory/Registry</span>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Locations</h3>
+                    <div class="os-tabs">
+                        <button class="os-tab active" data-os="windows">Windows</button>
+                        <button class="os-tab" data-os="linux">Linux</button>
+                        <button class="os-tab" data-os="macos">macOS</button>
+                    </div>
+                    <div class="os-content">
+                        <div class="os-panel active" data-os="windows">
+                            <code>Registry and process memory</code>
+                        </div>
+                        <div class="os-panel" data-os="linux">
+                            <code>/proc/[pid]/environ</code>
+                        </div>
+                        <div class="os-panel" data-os="macos">
+                            <code>/proc/[pid]/environ</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Exploitation Details</h3>
+                    <p>Attackers can extract sensitive credentials and API keys from environment variables to access external services and APIs.</p>
+                </div>
+
+                
+                <div class="detail-section">
+                    <h3>Abuse Information</h3>
+                    <p>Many applications store secrets in environment variables. Process memory dumps can reveal these credentials.</p>
+                </div>
+                
+
+                
+                <div class="detail-section">
+                    <h3>Tags</h3>
+                    <div class="tags">
+                        
+                        
+                        <span class="tag">["environment,"</span>
+                        
+                        <span class="tag">"variables,"</span>
+                        
+                        <span class="tag">"api-keys,"</span>
+                        
+                        <span class="tag">"secrets"]</span>
+                        
+                    </div>
+                </div>
+                
+
+                
+                <div class="detail-section">
+                    <h3>Threat Actor References</h3>
+                    <ul>
+                        
+                        <li><a href="https://attack.mitre.org/techniques/T1552/007/" target="_blank">https://attack.mitre.org/techniques/T1552/007/</a></li>
+                        
+                        <li><a href="https://attack.mitre.org/techniques/T1003/" target="_blank">https://attack.mitre.org/techniques/T1003/</a></li>
+                        
+                    </ul>
+                </div>
+                
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2025 JuicyDataRepo. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

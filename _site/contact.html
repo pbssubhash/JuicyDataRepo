@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensitive Data Tracker</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="matrix-bg"></div>
+
+  <!-- Navigation Header -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="nav-logo">🔓</span>
+        <span class="nav-title">JuicyData</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/why" class="nav-link">Why</a></li>
+        <li><a href="/scripts" class="nav-link">Automated Scripts</a></li>
+        <li><a href="/credits" class="nav-link">Credits</a></li>
+        <li><a href="/contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero-header">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">root@juicydata:~</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="prompt">$</span>
+            <span class="command">cat /etc/sensitive_data.db</span>
+          </div>
+          <div class="terminal-output">
+            <h1 class="glitch" data-text="Sensitive Data Tracker">Sensitive Data Tracker</h1>
+            <p class="subtitle">A list of files and folders containing sensitive information.</p>
+          </div>
+        </div>
+      </div>
+
+      
+    </header>
+
+    <main>
+      <div class="static-page">
+    <div class="page-header">
+        <h1 class="page-title">📬 Contact</h1>
+        <p class="page-subtitle">Get in touch with the JuicyData team</p>
+    </div>
+
+    <div class="content-section">
+        <h2>💬 Let's Connect</h2>
+        <p>Have questions, suggestions, or want to contribute? We'd love to hear from you!</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <div class="contact-icon">💻</div>
+            <h3>GitHub</h3>
+            <p>Contribute to the project, report issues, or submit pull requests</p>
+            <a href="#" class="contact-link">Visit Repository →</a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <h3>Email</h3>
+            <p>For general inquiries and collaboration opportunities</p>
+            <a href="mailto:contact@juicydata.repo" class="contact-link">contact@juicydata.repo</a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">🐦</div>
+            <h3>Twitter</h3>
+            <p>Follow us for updates and security insights</p>
+            <a href="#" class="contact-link">@JuicyDataRepo →</a>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">💬</div>
+            <h3>Discord</h3>
+            <p>Join our community for discussions and support</p>
+            <a href="#" class="contact-link">Join Server →</a>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>🤝 Contributing</h2>
+        <p>JuicyDataRepo is an open-source project and we welcome contributions! Here's how you can help:</p>
+        <ul class="feature-list">
+            <li><span class="list-icon">✓</span> Add new sensitive data locations</li>
+            <li><span class="list-icon">✓</span> Improve existing documentation</li>
+            <li><span class="list-icon">✓</span> Develop automated enumeration scripts</li>
+            <li><span class="list-icon">✓</span> Report bugs or suggest features</li>
+            <li><span class="list-icon">✓</span> Share your security research</li>
+        </ul>
+    </div>
+
+    <div class="content-section">
+        <div class="warning-box">
+            <h3>⚠️ Responsible Disclosure</h3>
+            <p>If you've discovered a security vulnerability in this project, please report it responsibly by emailing
+                us directly rather than opening a public issue.</p>
+        </div>
+    </div>
+</div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p class="footer-warning">⚠️ Educational purposes only • 2025 JuicyDataRepo</p>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    // Update stats dynamically
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = document.querySelectorAll('.entry-row');
+      let critical = 0, high = 0;
+      rows.forEach(row => {
+        const level = row.getAttribute('data-abuse');
+        if (level === 'critical') critical++;
+        if (level === 'high') high++;
+      });
+      document.getElementById('criticalCount').textContent = critical;
+      document.getElementById('highCount').textContent = high;
+      document.getElementById('totalEntries').textContent = rows.length;
+    });
+  </script>
+</body>
+
+</html>

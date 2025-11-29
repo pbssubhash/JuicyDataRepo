@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensitive Data Tracker</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="matrix-bg"></div>
+
+  <!-- Navigation Header -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="nav-logo">🔓</span>
+        <span class="nav-title">JuicyData</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/why" class="nav-link">Why</a></li>
+        <li><a href="/scripts" class="nav-link">Automated Scripts</a></li>
+        <li><a href="/credits" class="nav-link">Credits</a></li>
+        <li><a href="/contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero-header">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">root@juicydata:~</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="prompt">$</span>
+            <span class="command">cat /etc/sensitive_data.db</span>
+          </div>
+          <div class="terminal-output">
+            <h1 class="glitch" data-text="Sensitive Data Tracker">Sensitive Data Tracker</h1>
+            <p class="subtitle">A list of files and folders containing sensitive information.</p>
+          </div>
+        </div>
+      </div>
+
+      
+    </header>
+
+    <main>
+      <div class="static-page">
+    <div class="page-header">
+        <h1 class="page-title">🙏 Credits & Resources</h1>
+        <p class="page-subtitle">Acknowledging the amazing resources that make this project possible</p>
+    </div>
+
+    <div class="content-section">
+        <h2>📚 Key Resources</h2>
+        <p>This project wouldn't be possible without the incredible work of the cybersecurity community. Below are some
+            of the key resources that have inspired and informed JuicyDataRepo.</p>
+    </div>
+
+    <div class="resources-grid">
+        <!-- HackTricks Card -->
+        <div class="resource-card">
+            <div class="resource-header">
+                <div class="resource-icon">🎯</div>
+                <h3 class="resource-title">HackTricks</h3>
+            </div>
+            <div class="resource-body">
+                <p class="resource-description">
+                    A comprehensive collection of hacking tricks, techniques, and methodologies. HackTricks provides
+                    extensive documentation on penetration testing, red teaming, and security research.
+                </p>
+                <div class="resource-tags">
+                    <span class="resource-tag">#pentesting</span>
+                    <span class="resource-tag">#redteam</span>
+                    <span class="resource-tag">#security</span>
+                </div>
+            </div>
+            <div class="resource-footer">
+                <a href="https://book.hacktricks.xyz/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                    <span>Visit HackTricks</span>
+                    <span class="link-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- MITRE ATT&CK Card -->
+        <div class="resource-card">
+            <div class="resource-header">
+                <div class="resource-icon">🛡️</div>
+                <h3 class="resource-title">MITRE ATT&CK</h3>
+            </div>
+            <div class="resource-body">
+                <p class="resource-description">
+                    A globally-accessible knowledge base of adversary tactics and techniques based on real-world
+                    observations.
+                    MITRE ATT&CK is used as a foundation for threat models and methodologies.
+                </p>
+                <div class="resource-tags">
+                    <span class="resource-tag">#framework</span>
+                    <span class="resource-tag">#tactics</span>
+                    <span class="resource-tag">#techniques</span>
+                </div>
+            </div>
+            <div class="resource-footer">
+                <a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                    <span>Visit MITRE ATT&CK</span>
+                    <span class="link-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Additional Resources Card -->
+        <div class="resource-card">
+            <div class="resource-header">
+                <div class="resource-icon">🌐</div>
+                <h3 class="resource-title">Community Resources</h3>
+            </div>
+            <div class="resource-body">
+                <p class="resource-description">
+                    This project is built on the shoulders of giants. Special thanks to the entire cybersecurity
+                    community for sharing knowledge, tools, and research that helps make the digital world more secure.
+                </p>
+                <div class="resource-tags">
+                    <span class="resource-tag">#opensource</span>
+                    <span class="resource-tag">#community</span>
+                    <span class="resource-tag">#education</span>
+                </div>
+            </div>
+            <div class="resource-footer">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="resource-link">
+                    <span>Explore GitHub</span>
+                    <span class="link-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>💡 Contributing</h2>
+        <p>Found a sensitive data location we're missing? Have suggestions for improvement? We welcome contributions
+            from the community! Check out our <a href="/contact" class="inline-link">Contact
+                page</a> to get in touch.</p>
+    </div>
+</div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p class="footer-warning">⚠️ Educational purposes only • 2025 JuicyDataRepo</p>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    // Update stats dynamically
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = document.querySelectorAll('.entry-row');
+      let critical = 0, high = 0;
+      rows.forEach(row => {
+        const level = row.getAttribute('data-abuse');
+        if (level === 'critical') critical++;
+        if (level === 'high') high++;
+      });
+      document.getElementById('criticalCount').textContent = critical;
+      document.getElementById('highCount').textContent = high;
+      document.getElementById('totalEntries').textContent = rows.length;
+    });
+  </script>
+</body>
+
+</html>

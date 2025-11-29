@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensitive Data Tracker</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="matrix-bg"></div>
+
+  <!-- Navigation Header -->
+  <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="nav-logo">🔓</span>
+        <span class="nav-title">JuicyData</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/why" class="nav-link">Why</a></li>
+        <li><a href="/scripts" class="nav-link">Automated Scripts</a></li>
+        <li><a href="/credits" class="nav-link">Credits</a></li>
+        <li><a href="/contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="hero-header">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">root@juicydata:~</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="prompt">$</span>
+            <span class="command">cat /etc/sensitive_data.db</span>
+          </div>
+          <div class="terminal-output">
+            <h1 class="glitch" data-text="Sensitive Data Tracker">Sensitive Data Tracker</h1>
+            <p class="subtitle">A list of files and folders containing sensitive information.</p>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🔓</div>
+          <div class="stat-value" id="totalEntries">23</div>
+          <div class="stat-label">Sensitive Locations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-value" id="criticalCount">-</div>
+          <div class="stat-label">Critical Risk</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🖥️</div>
+          <div class="stat-value">3</div>
+          <div class="stat-label">OS Platforms</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-value" id="highCount">-</div>
+          <div class="stat-label">High Risk</div>
+        </div>
+      </div>
+      
+    </header>
+
+    <main>
+      <div class="controls">
+    <div class="search-box">
+        <label for="searchInput" class="control-label">
+            <span class="label-icon">🔍</span>
+            <span class="label-text">Search</span>
+        </label>
+        <input type="text" id="searchInput" placeholder="Search entries or use #tag for filtering..." />
+    </div>
+    <div class="filters">
+        <div class="filter-group">
+            <label for="osFilter" class="control-label">
+                <span class="label-icon">🖥️</span>
+                <span class="label-text">Platform</span>
+            </label>
+            <select id="osFilter">
+                <option value="all">All OS</option>
+                <option value="windows">Windows</option>
+                <option value="linux">Linux</option>
+                <option value="macos">macOS</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="abuseFilter" class="control-label">
+                <span class="label-icon">⚠️</span>
+                <span class="label-text">Risk Level</span>
+            </label>
+            <select id="abuseFilter">
+                <option value="all">All Levels</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="table-container">
+    <table id="entriesTable">
+        <thead>
+            <tr>
+                <th style="width: 15%;">Title</th>
+                <th style="width: 25%;">Location</th>
+                <th style="width: 30%;">Description</th>
+                <th style="width: 10%;">Type</th>
+                <th style="width: 10%;">Abuse Level</th>
+                <th style="width: 10%;">Tags</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Database_Configuration" data-title="database configuration"
+                data-location-windows="C:\xampp\htdocs\config.php" data-location-linux="/var/www/html/config.php"
+                data-location-macos="/Library/WebServer/Documents/config.php" data-description="database connection strings with passwords"
+                data-type="file" data-abuse="critical"
+                data-tags="database,config,php" onclick="window.location.href='/sensitive_entries/Database_Configuration.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Database Configuration</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\xampp\htdocs\config.php'); return false;">C:\xampp\htdocs\config.php</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/var/www/html/config.php'); return false;">/var/www/html/config.php</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/Library/WebServer/Documents/config.php'); return false;">/Library/WebServer/Documents/config.php</code>
+                    </div>
+                </td>
+                <td class="description-cell">Database connection strings with passwords</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-critical">Critical</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('database'); return false;">database</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('config'); return false;">config</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('php'); return false;">php</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Docker_Configuration" data-title="docker configuration"
+                data-location-windows="C:\Users\%USERNAME%\.docker\config.json" data-location-linux="~/.docker/config.json"
+                data-location-macos="~/.docker/config.json" data-description="docker registry credentials and authentication tokens"
+                data-type="file" data-abuse="high"
+                data-tags="docker,containers,registry,credentials" onclick="window.location.href='/sensitive_entries/Docker_Configuration.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Docker Configuration</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\.docker\config.json'); return false;">C:\Users\%USERNAME%\.docker\config.json</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.docker/config.json'); return false;">~/.docker/config.json</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.docker/config.json'); return false;">~/.docker/config.json</code>
+                    </div>
+                </td>
+                <td class="description-cell">Docker registry credentials and authentication tokens</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('docker'); return false;">docker</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('containers'); return false;">containers</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('registry'); return false;">registry</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Environment_Variables" data-title="environment variables"
+                data-location-windows="Registry and process memory" data-location-linux="/proc/[pid]/environ"
+                data-location-macos="/proc/[pid]/environ" data-description="environment variables containing api keys, tokens, and secrets"
+                data-type="memory/registry" data-abuse="high"
+                data-tags="environment,variables,api-keys,secrets" onclick="window.location.href='/sensitive_entries/Environment_Variables.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Environment Variables</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('Registry and process memory'); return false;">Registry and process memory</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/proc/[pid]/environ'); return false;">/proc/[pid]/environ</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/proc/[pid]/environ'); return false;">/proc/[pid]/environ</code>
+                    </div>
+                </td>
+                <td class="description-cell">Environment variables containing API keys, tokens, and secrets</td>
+                <td><span class="badge memory/registry">Memory/Registry</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('environment'); return false;">environment</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('variables'); return false;">variables</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('api-keys'); return false;">api-keys</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('secrets'); return false;">secrets</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Git_Credentials" data-title="git credentials"
+                data-location-windows="C:\Users\%USERNAME%\.git-credentials" data-location-linux="~/.git-credentials"
+                data-location-macos="~/.git-credentials" data-description="git credentials stored in plaintext for repository access"
+                data-type="file" data-abuse="high"
+                data-tags="git,credentials,source-control,vcs" onclick="window.location.href='/sensitive_entries/Git_Credentials.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Git Credentials</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\.git-credentials'); return false;">C:\Users\%USERNAME%\.git-credentials</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.git-credentials'); return false;">~/.git-credentials</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.git-credentials'); return false;">~/.git-credentials</code>
+                    </div>
+                </td>
+                <td class="description-cell">Git credentials stored in plaintext for repository access</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('git'); return false;">git</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('source-control'); return false;">source-control</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('vcs'); return false;">vcs</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Group_Policy_Preferences" data-title="group policy preferences passwords"
+                data-location-windows="C:\ProgramData\Microsoft\Group Policy\history" data-location-linux="N/A"
+                data-location-macos="N/A" data-description="cached group policy preference files containing aes-encrypted passwords with known key"
+                data-type="file" data-abuse="critical"
+                data-tags="gpp,group-policy,active-directory,windows,cpassword" onclick="window.location.href='/sensitive_entries/Group_Policy_Preferences.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Group Policy Preferences Passwords</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\ProgramData\Microsoft\Group Policy\history'); return false;">C:\ProgramData\Microsoft\Group Policy\history</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                </td>
+                <td class="description-cell">Cached Group Policy Preference files containing AES-encrypted passwords with known key</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-critical">Critical</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('gpp'); return false;">gpp</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('group-policy'); return false;">group-policy</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('active-directory'); return false;">active-directory</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('cpassword'); return false;">cpassword</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/IIS_Web_Configuration" data-title="iis web configuration"
+                data-location-windows="C:\inetpub\wwwroot\web.config" data-location-linux="/etc/apache2/sites-available/*.conf"
+                data-location-macos="/Library/WebServer/Documents/web.config" data-description="iis and web server configuration files containing database connection strings and credentials"
+                data-type="file" data-abuse="high"
+                data-tags="iis,web-config,asp-net,database,credentials" onclick="window.location.href='/sensitive_entries/IIS_Web_Configuration.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">IIS Web Configuration</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\inetpub\wwwroot\web.config'); return false;">C:\inetpub\wwwroot\web.config</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/etc/apache2/sites-available/*.conf'); return false;">/etc/apache2/sites-available/*.conf</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/Library/WebServer/Documents/web.config'); return false;">/Library/WebServer/Documents/web.config</code>
+                    </div>
+                </td>
+                <td class="description-cell">IIS and web server configuration files containing database connection strings and credentials</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('iis'); return false;">iis</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('web-config'); return false;">web-config</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('asp-net'); return false;">asp-net</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('database'); return false;">database</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/KeePass_Database" data-title="keepass database"
+                data-location-windows="C:\Users\%USERNAME%\Documents\Database.kdbx" data-location-linux="~/Documents/Database.kdbx"
+                data-location-macos="~/Documents/Database.kdbx" data-description="keepass password manager database containing encrypted credentials"
+                data-type="file" data-abuse="critical"
+                data-tags="password-manager,keepass,credentials,vault" onclick="window.location.href='/sensitive_entries/KeePass_Database.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">KeePass Database</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\Documents\Database.kdbx'); return false;">C:\Users\%USERNAME%\Documents\Database.kdbx</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Documents/Database.kdbx'); return false;">~/Documents/Database.kdbx</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Documents/Database.kdbx'); return false;">~/Documents/Database.kdbx</code>
+                    </div>
+                </td>
+                <td class="description-cell">KeePass password manager database containing encrypted credentials</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-critical">Critical</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('password-manager'); return false;">password-manager</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('keepass'); return false;">keepass</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('vault'); return false;">vault</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Kubernetes_Config" data-title="kubernetes config"
+                data-location-windows="C:\Users\%USERNAME%\.kube\config" data-location-linux="~/.kube/config"
+                data-location-macos="~/.kube/config" data-description="kubernetes cluster configuration with authentication certificates and tokens"
+                data-type="file" data-abuse="critical"
+                data-tags="kubernetes,k8s,cluster,certificates,tokens" onclick="window.location.href='/sensitive_entries/Kubernetes_Config.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Kubernetes Config</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\.kube\config'); return false;">C:\Users\%USERNAME%\.kube\config</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.kube/config'); return false;">~/.kube/config</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.kube/config'); return false;">~/.kube/config</code>
+                    </div>
+                </td>
+                <td class="description-cell">Kubernetes cluster configuration with authentication certificates and tokens</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-critical">Critical</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('kubernetes'); return false;">kubernetes</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('k8s'); return false;">k8s</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('cluster'); return false;">cluster</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('certificates'); return false;">certificates</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('tokens'); return false;">tokens</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/NPM_Authentication_Token" data-title="npm authentication token"
+                data-location-windows="C:\Users\%USERNAME%\.npmrc" data-location-linux="~/.npmrc"
+                data-location-macos="~/.npmrc" data-description="npm registry authentication tokens for package publishing"
+                data-type="file" data-abuse="high"
+                data-tags="npm,nodejs,packages,registry,supply-chain" onclick="window.location.href='/sensitive_entries/NPM_Authentication_Token.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">NPM Authentication Token</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\.npmrc'); return false;">C:\Users\%USERNAME%\.npmrc</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.npmrc'); return false;">~/.npmrc</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.npmrc'); return false;">~/.npmrc</code>
+                    </div>
+                </td>
+                <td class="description-cell">NPM registry authentication tokens for package publishing</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('npm'); return false;">npm</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('nodejs'); return false;">nodejs</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('packages'); return false;">packages</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('registry'); return false;">registry</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('supply-chain'); return false;">supply-chain</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/OpenVPN_Credentials" data-title="openvpn credentials"
+                data-location-windows="HKCU\Software\OpenVPN-GUI\configs" data-location-linux="/etc/openvpn/*.conf"
+                data-location-macos="~/Library/Application Support/Tunnelblick/Configurations" data-description="openvpn authentication credentials stored in registry or configuration files"
+                data-type="registry/file" data-abuse="high"
+                data-tags="openvpn,vpn,credentials,registry,windows" onclick="window.location.href='/sensitive_entries/OpenVPN_Credentials.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">OpenVPN Credentials</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('HKCU\Software\OpenVPN-GUI\configs'); return false;">HKCU\Software\OpenVPN-GUI\configs</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/etc/openvpn/*.conf'); return false;">/etc/openvpn/*.conf</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Library/Application Support/Tunnelblick/Configurations'); return false;">~/Library/Application Support/Tunnelblick/Configurations</code>
+                    </div>
+                </td>
+                <td class="description-cell">OpenVPN authentication credentials stored in registry or configuration files</td>
+                <td><span class="badge registry/file">Registry/File</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('openvpn'); return false;">openvpn</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('vpn'); return false;">vpn</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('registry'); return false;">registry</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/PowerShell_History" data-title="powershell history"
+                data-location-windows="C:\Users\%USERNAME%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt" data-location-linux="~/.local/share/powershell/PSReadLine/ConsoleHost_history.txt"
+                data-location-macos="~/.local/share/powershell/PSReadLine/ConsoleHost_history.txt" data-description="powershell command history containing potentially sensitive commands and credentials"
+                data-type="file" data-abuse="medium"
+                data-tags="powershell,history,commands,credentials,windows" onclick="window.location.href='/sensitive_entries/PowerShell_History.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">PowerShell History</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt'); return false;">C:\Users\%USERNAME%\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.local/share/powershell/PSReadLine/ConsoleHost_history.txt'); return false;">~/.local/share/powershell/PSReadLine/ConsoleHost_history.txt</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.local/share/powershell/PSReadLine/ConsoleHost_history.txt'); return false;">~/.local/share/powershell/PSReadLine/ConsoleHost_history.txt</code>
+                    </div>
+                </td>
+                <td class="description-cell">PowerShell command history containing potentially sensitive commands and credentials</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-medium">Medium</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('powershell'); return false;">powershell</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('history'); return false;">history</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('commands'); return false;">commands</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/PowerShell_Transcripts" data-title="powershell transcripts"
+                data-location-windows="C:\Users\%USERNAME%\Documents\PowerShell_transcript.*.txt" data-location-linux="~/Documents/PowerShell_transcript.*.txt"
+                data-location-macos="~/Documents/PowerShell_transcript.*.txt" data-description="powershell transcript logs recording all commands and output from sessions"
+                data-type="file" data-abuse="medium"
+                data-tags="powershell,transcripts,logging,credentials,windows" onclick="window.location.href='/sensitive_entries/PowerShell_Transcripts.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">PowerShell Transcripts</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\Documents\PowerShell_transcript.*.txt'); return false;">C:\Users\%USERNAME%\Documents\PowerShell_transcript.*.txt</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Documents/PowerShell_transcript.*.txt'); return false;">~/Documents/PowerShell_transcript.*.txt</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Documents/PowerShell_transcript.*.txt'); return false;">~/Documents/PowerShell_transcript.*.txt</code>
+                    </div>
+                </td>
+                <td class="description-cell">PowerShell transcript logs recording all commands and output from sessions</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-medium">Medium</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('powershell'); return false;">powershell</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('transcripts'); return false;">transcripts</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('logging'); return false;">logging</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Putty_Credentials" data-title="putty credentials"
+                data-location-windows="HKCU\Software\SimonTatham\PuTTY\Sessions" data-location-linux="N/A"
+                data-location-macos="N/A" data-description="putty ssh session credentials stored in windows registry"
+                data-type="registry" data-abuse="high"
+                data-tags="putty,ssh,registry,credentials,windows" onclick="window.location.href='/sensitive_entries/Putty_Credentials.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Putty Credentials</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('HKCU\Software\SimonTatham\PuTTY\Sessions'); return false;">HKCU\Software\SimonTatham\PuTTY\Sessions</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                </td>
+                <td class="description-cell">Putty SSH session credentials stored in Windows Registry</td>
+                <td><span class="badge registry">Registry</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('putty'); return false;">putty</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('ssh'); return false;">ssh</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('registry'); return false;">registry</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/RDP_Saved_Connections" data-title="rdp saved connections"
+                data-location-windows="HKCU\Software\Microsoft\Terminal Server Client\Servers" data-location-linux="~/.freerdp/known_hosts"
+                data-location-macos="~/Library/Preferences/com.microsoft.rdc.plist" data-description="saved remote desktop protocol connection credentials and history"
+                data-type="registry/file" data-abuse="medium"
+                data-tags="rdp,remote-desktop,credentials,registry,windows" onclick="window.location.href='/sensitive_entries/RDP_Saved_Connections.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">RDP Saved Connections</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('HKCU\Software\Microsoft\Terminal Server Client\Servers'); return false;">HKCU\Software\Microsoft\Terminal Server Client\Servers</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.freerdp/known_hosts'); return false;">~/.freerdp/known_hosts</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Library/Preferences/com.microsoft.rdc.plist'); return false;">~/Library/Preferences/com.microsoft.rdc.plist</code>
+                    </div>
+                </td>
+                <td class="description-cell">Saved Remote Desktop Protocol connection credentials and history</td>
+                <td><span class="badge registry/file">Registry/File</span></td>
+                <td><span class="badge level-medium">Medium</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('rdp'); return false;">rdp</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('remote-desktop'); return false;">remote-desktop</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('registry'); return false;">registry</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/SSH_Private_Keys" data-title="ssh private keys"
+                data-location-windows="C:\Users\%USERNAME%\.ssh\id_rsa" data-location-linux="~/.ssh/id_rsa"
+                data-location-macos="~/.ssh/id_rsa" data-description="ssh private keys for remote server authentication"
+                data-type="file" data-abuse="critical"
+                data-tags="ssh,keys,authentication,remote-access" onclick="window.location.href='/sensitive_entries/SSH_Private_Keys.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">SSH Private Keys</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\.ssh\id_rsa'); return false;">C:\Users\%USERNAME%\.ssh\id_rsa</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.ssh/id_rsa'); return false;">~/.ssh/id_rsa</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.ssh/id_rsa'); return false;">~/.ssh/id_rsa</code>
+                    </div>
+                </td>
+                <td class="description-cell">SSH private keys for remote server authentication</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-critical">Critical</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('ssh'); return false;">ssh</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('keys'); return false;">keys</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('authentication'); return false;">authentication</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('remote-access'); return false;">remote-access</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Slack_Tokens" data-title="slack tokens"
+                data-location-windows="C:\Users\%USERNAME%\AppData\Roaming\Slack\storage\slack-workspaces" data-location-linux="~/.config/Slack/storage/slack-workspaces"
+                data-location-macos="~/Library/Application Support/Slack/storage/slack-workspaces" data-description="slack workspace tokens and session cookies"
+                data-type="file" data-abuse="medium"
+                data-tags="slack,messaging,tokens,communication" onclick="window.location.href='/sensitive_entries/Slack_Tokens.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Slack Tokens</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\AppData\Roaming\Slack\storage\slack-workspaces'); return false;">C:\Users\%USERNAME%\AppData\Roaming\Slack\storage\slack-workspaces</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.config/Slack/storage/slack-workspaces'); return false;">~/.config/Slack/storage/slack-workspaces</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Library/Application Support/Slack/storage/slack-workspaces'); return false;">~/Library/Application Support/Slack/storage/slack-workspaces</code>
+                    </div>
+                </td>
+                <td class="description-cell">Slack workspace tokens and session cookies</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-medium">Medium</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('slack'); return false;">slack</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('messaging'); return false;">messaging</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('tokens'); return false;">tokens</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('communication'); return false;">communication</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Terraform_State_Files" data-title="terraform state files"
+                data-location-windows="Project directory\terraform.tfstate" data-location-linux="./terraform.tfstate"
+                data-location-macos="./terraform.tfstate" data-description="terraform state files containing infrastructure secrets and api keys"
+                data-type="file" data-abuse="critical"
+                data-tags="terraform,infrastructure,iac,secrets,cloud" onclick="window.location.href='/sensitive_entries/Terraform_State_Files.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Terraform State Files</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('Project directory\terraform.tfstate'); return false;">Project directory\terraform.tfstate</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('./terraform.tfstate'); return false;">./terraform.tfstate</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('./terraform.tfstate'); return false;">./terraform.tfstate</code>
+                    </div>
+                </td>
+                <td class="description-cell">Terraform state files containing infrastructure secrets and API keys</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-critical">Critical</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('terraform'); return false;">terraform</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('infrastructure'); return false;">infrastructure</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('iac'); return false;">iac</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('secrets'); return false;">secrets</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('cloud'); return false;">cloud</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Unattended_Installation_Files" data-title="unattended installation files"
+                data-location-windows="C:\Windows\Panther\Unattend.xml" data-location-linux="/var/lib/cloud/instances/*/user-data.txt"
+                data-location-macos="/var/db/dslocal/nodes/Default/config/InstallAssistant.plist" data-description="automated installation configuration files containing administrator passwords"
+                data-type="file" data-abuse="critical"
+                data-tags="windows,unattend,sysprep,installation,passwords" onclick="window.location.href='/sensitive_entries/Unattended_Installation_Files.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Unattended Installation Files</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Windows\Panther\Unattend.xml'); return false;">C:\Windows\Panther\Unattend.xml</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/var/lib/cloud/instances/*/user-data.txt'); return false;">/var/lib/cloud/instances/*/user-data.txt</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/var/db/dslocal/nodes/Default/config/InstallAssistant.plist'); return false;">/var/db/dslocal/nodes/Default/config/InstallAssistant.plist</code>
+                    </div>
+                </td>
+                <td class="description-cell">Automated installation configuration files containing administrator passwords</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-critical">Critical</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('unattend'); return false;">unattend</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('sysprep'); return false;">sysprep</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('installation'); return false;">installation</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('passwords'); return false;">passwords</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Windows_Credential_Manager" data-title="windows credential manager"
+                data-location-windows="C:\Users\%USERNAME%\AppData\Local\Microsoft\Credentials" data-location-linux="N/A"
+                data-location-macos="~/Library/Keychains" data-description="windows credential manager vault storing saved passwords and certificates"
+                data-type="file" data-abuse="high"
+                data-tags="credential-manager,vault,dpapi,windows,passwords" onclick="window.location.href='/sensitive_entries/Windows_Credential_Manager.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Windows Credential Manager</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\AppData\Local\Microsoft\Credentials'); return false;">C:\Users\%USERNAME%\AppData\Local\Microsoft\Credentials</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Library/Keychains'); return false;">~/Library/Keychains</code>
+                    </div>
+                </td>
+                <td class="description-cell">Windows Credential Manager vault storing saved passwords and certificates</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credential-manager'); return false;">credential-manager</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('vault'); return false;">vault</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('dpapi'); return false;">dpapi</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('passwords'); return false;">passwords</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Windows_SAM_Database" data-title="windows sam database"
+                data-location-windows="C:\Windows\System32\config\SAM" data-location-linux="N/A"
+                data-location-macos="N/A" data-description="windows security account manager database containing password hashes"
+                data-type="file" data-abuse="critical"
+                data-tags="windows,sam,passwords,hashes" onclick="window.location.href='/sensitive_entries/Windows_SAM_Database.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Windows SAM Database</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Windows\System32\config\SAM'); return false;">C:\Windows\System32\config\SAM</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                </td>
+                <td class="description-cell">Windows Security Account Manager database containing password hashes</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-critical">Critical</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('sam'); return false;">sam</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('passwords'); return false;">passwords</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('hashes'); return false;">hashes</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/Winlogon_Credentials" data-title="winlogon credentials"
+                data-location-windows="HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" data-location-linux="N/A"
+                data-location-macos="N/A" data-description="windows auto-logon credentials stored in registry"
+                data-type="registry" data-abuse="high"
+                data-tags="winlogon,autologon,registry,passwords,windows" onclick="window.location.href='/sensitive_entries/Winlogon_Credentials.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Winlogon Credentials</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'); return false;">HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('N/A'); return false;">N/A</code>
+                    </div>
+                </td>
+                <td class="description-cell">Windows auto-logon credentials stored in registry</td>
+                <td><span class="badge registry">Registry</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('winlogon'); return false;">winlogon</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('autologon'); return false;">autologon</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('registry'); return false;">registry</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('passwords'); return false;">passwords</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('windows'); return false;">windows</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/aws_credentials" data-title="aws credentials"
+                data-location-windows="/etc/aws/credentials" data-location-linux="/etc/aws/credentials"
+                data-location-macos="/etc/aws/credentials" data-description="aws access keys and secret keys"
+                data-type="file" data-abuse="high"
+                data-tags="aws,cloud,credentials" onclick="window.location.href='/sensitive_entries/aws_credentials.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">AWS Credentials</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/etc/aws/credentials'); return false;">/etc/aws/credentials</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/etc/aws/credentials'); return false;">/etc/aws/credentials</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('/etc/aws/credentials'); return false;">/etc/aws/credentials</code>
+                    </div>
+                </td>
+                <td class="description-cell">AWS Access Keys and Secret Keys</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('aws'); return false;">aws</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('cloud'); return false;">cloud</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('credentials'); return false;">credentials</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+            <tr class="entry-row" data-id="/sensitive_entries/browser_cookies" data-title="browser cookies"
+                data-location-windows="C:\Users\%USERNAME%\AppData\Local\Google\Chrome\User Data\Default\Cookies" data-location-linux="~/.config/google-chrome/Default/Cookies"
+                data-location-macos="~/Library/Application Support/Google/Chrome/Default/Cookies" data-description="browser cookies containing session tokens and authentication data"
+                data-type="file" data-abuse="high"
+                data-tags="browser,cookies,session,chrome" onclick="window.location.href='/sensitive_entries/browser_cookies.html';"
+                style="cursor: pointer;">
+                <td class="title-cell">Browser Cookies</td>
+                <td class="location-cell">
+                    <div class="os-location-item">
+                        <span class="os-label">Win:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('C:\Users\%USERNAME%\AppData\Local\Google\Chrome\User Data\Default\Cookies'); return false;">C:\Users\%USERNAME%\AppData\Local\Google\Chrome\User Data\Default\Cookies</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">Linux:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/.config/google-chrome/Default/Cookies'); return false;">~/.config/google-chrome/Default/Cookies</code>
+                    </div>
+                    <div class="os-location-item">
+                        <span class="os-label">macOS:</span>
+                        <code
+                            onclick="event.stopPropagation(); copyToClipboard('~/Library/Application Support/Google/Chrome/Default/Cookies'); return false;">~/Library/Application Support/Google/Chrome/Default/Cookies</code>
+                    </div>
+                </td>
+                <td class="description-cell">Browser cookies containing session tokens and authentication data</td>
+                <td><span class="badge file">File</span></td>
+                <td><span class="badge level-high">High</span></td>
+                <td class="tags-cell">
+                    
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('browser'); return false;">browser</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('cookies'); return false;">cookies</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('session'); return false;">session</span>
+                    
+                    
+                    
+                    
+                    <span class="tag-mini"
+                        onclick="event.stopPropagation(); filterByHashtag('chrome'); return false;">chrome</span>
+                    
+                    
+                    
+                </td>
+            </tr>
+            
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination-controls">
+    <button id="prevPage" class="pagination-btn">← Previous</button>
+    <span id="pageInfo" class="page-info"></span>
+    <button id="nextPage" class="pagination-btn">Next →</button>
+</div>
+
+<script>
+    // Pagination variables
+    let currentPage = 1;
+    const rowsPerPage = 10;
+    let filteredRows = [];
+
+    function updatePagination() {
+        const table = document.getElementById('entriesTable');
+        const tbody = table.querySelector('tbody');
+        const allRows = Array.from(tbody.querySelectorAll('tr.entry-row'));
+
+        // Get filtered rows based on current filters
+        filteredRows = allRows.filter(row => row.style.display !== 'none');
+
+        const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        const startIndex = (currentPage - 1) * rowsPerPage;
+        const endIndex = startIndex + rowsPerPage;
+
+        // Hide all rows first
+        allRows.forEach(row => {
+            if (row.style.display !== 'none') {
+                row.classList.add('pagination-hidden');
+            }
+        });
+
+        // Show only current page rows
+        filteredRows.slice(startIndex, endIndex).forEach(row => {
+            row.classList.remove('pagination-hidden');
+        });
+
+        // Update pagination controls
+        document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages || 1} (${filteredRows.length} entries)`;
+        document.getElementById('prevPage').disabled = currentPage === 1;
+        document.getElementById('nextPage').disabled = currentPage >= totalPages;
+    }
+
+    document.getElementById('prevPage').addEventListener('click', () => {
+        if (currentPage > 1) {
+            currentPage--;
+            updatePagination();
+        }
+    });
+
+    document.getElementById('nextPage').addEventListener('click', () => {
+        const totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+        if (currentPage < totalPages) {
+            currentPage++;
+            updatePagination();
+        }
+    });
+
+    // Reset to page 1 when filters change
+    const searchInput = document.getElementById('searchInput');
+    const osFilter = document.getElementById('osFilter');
+    const abuseFilter = document.getElementById('abuseFilter');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            currentPage = 1;
+            setTimeout(updatePagination, 10);
+        });
+    }
+
+    if (osFilter) {
+        osFilter.addEventListener('change', () => {
+            currentPage = 1;
+            setTimeout(updatePagination, 10);
+        });
+    }
+
+    if (abuseFilter) {
+        abuseFilter.addEventListener('change', () => {
+            currentPage = 1;
+            setTimeout(updatePagination, 10);
+        });
+    }
+
+    // Initialize pagination on load
+    document.addEventListener('DOMContentLoaded', () => {
+        updatePagination();
+    });
+</script>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p class="footer-warning">⚠️ Educational purposes only • 2025 JuicyDataRepo</p>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    // Update stats dynamically
+    document.addEventListener('DOMContentLoaded', () => {
+      const rows = document.querySelectorAll('.entry-row');
+      let critical = 0, high = 0;
+      rows.forEach(row => {
+        const level = row.getAttribute('data-abuse');
+        if (level === 'critical') critical++;
+        if (level === 'high') high++;
+      });
+      document.getElementById('criticalCount').textContent = critical;
+      document.getElementById('highCount').textContent = high;
+      document.getElementById('totalEntries').textContent = rows.length;
+    });
+  </script>
+</body>
+
+</html>
